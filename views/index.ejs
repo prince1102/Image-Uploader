@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀Prince Image Uploader</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        flex-direction: column;
+        color: #fff;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px 30px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        max-width: 500px;
+        width: 100%;
+        animation: fadeIn 1s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        font-size: 34px;
+        margin-bottom: 25px;
+        background: linear-gradient(90deg, #ff7e5f, #feb47b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      input[type="file"],
+      input[type="submit"],
+      button {
+        width: 90%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        margin: 10px 0;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      input[type="file"] {
+        background: linear-gradient(145deg, #ff6a00, #ffcc00);
+        color: white;
+      }
+
+      input[type="file"]:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+      }
+
+      input[type="submit"] {
+        background: linear-gradient(135deg, #ff7e5f, #feb47b);
+        color: white;
+        font-weight: 700;
+      }
+
+      input[type="submit"]:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 182, 193, 0.8);
+      }
+
+      #uploaded-image-container {
+        margin-top: 30px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #333;
+        animation: fadeIn 1.2s ease-in-out;
+      }
+
+      #uploaded-image-container a {
+        text-decoration: none;
+        color: #ff7e5f;
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 18px;
+        transition: 0.3s ease;
+      }
+
+      #uploaded-image-container a:hover {
+        color: #feb47b;
+        text-shadow: 0 0 10px #ff7e5f;
+      }
+
+      #uploaded-image-container img {
+        width: 100%;
+        max-width: 300px;
+        border-radius: 20px;
+        border: 3px solid #6a11cb;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      #uploaded-image-container img:hover {
+        transform: scale(1.05) rotate(2deg);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      button.copy-btn {
+        margin-top: 10px;
+        background: #2575fc;
+        color: white;
+        font-weight: 600;
+      }
+
+      button.copy-btn:hover {
+        background: #6a11cb;
+        transform: scale(1.05);
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 30px 20px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>✨ Upload Your Image ✨</h1>
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required />
+        <input type="submit" value="🚀 Upload Now" />
+      </form>
+    </div>
+
+    <% if(url) { %>
+    <div id="uploaded-image-container">
+      <a href="<%= url %>" target="_blank">🌟 Click to Open Image 🌟</a>
+      <img src="<%= url %>" alt="Uploaded Image" />
+      <button class="copy-btn" onclick="copyLink()">📋 Copy Link</button>
+    </div>
+    <% } %>
+
+    <script>
+      function copyLink() {
+        const url = "<%= url %>";
+        navigator.clipboard
+          .writeText(url)
+          .then(() => alert("✅ Link copied to clipboard!"))
+          .catch(() => alert("❌ Failed to copy link."));
+      }
+    </script>
+  </body>
+</html>
